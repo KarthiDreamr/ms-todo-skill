@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microsoft To Do"
+  short_description: "Microsoft To Do Graph auth and task helper"
+  default_prompt: "Use $ms-todo to authenticate with Microsoft Graph and manage Microsoft To Do lists and tasks."
