@@ -1,5 +1,5 @@
 ---
-name: ms-todo
+name: microsoft-todo
 description: "Microsoft To Do via Microsoft Graph. List task lists, read tasks, create tasks, update tasks, and mark tasks complete."
 metadata:
   openclaw:
@@ -8,7 +8,7 @@ metadata:
       bins: ["python3"]
 ---
 
-# ms-todo
+# microsoft-todo
 
 Use Microsoft Graph To Do endpoints for personal task lists and tasks.
 
@@ -36,9 +36,9 @@ Do not use this skill for:
 Use the OS-native user config directory as the default. That matches common cross-platform practice and keeps secrets out of shell startup files.
 
 Default config locations:
-- Linux: `$XDG_CONFIG_HOME/ms-todo` or `~/.config/ms-todo`
-- macOS: `~/Library/Application Support/ms-todo`
-- Windows: `%APPDATA%\\ms-todo`
+- Linux: `$XDG_CONFIG_HOME/microsoft-todo` or `~/.config/microsoft-todo`
+- macOS: `~/Library/Application Support/microsoft-todo`
+- Windows: `%APPDATA%\\microsoft-todo`
 
 Use that config directory for:
 - `client_id`
@@ -72,9 +72,9 @@ Required delegated permissions:
 Create a Microsoft Entra app registration, then store its IDs locally:
 
 ```bash
-mkdir -p ~/.config/ms-todo
-echo "YOUR_TENANT_ID_OR_consumers" > ~/.config/ms-todo/tenant_id
-echo "YOUR_CLIENT_ID" > ~/.config/ms-todo/client_id
+mkdir -p ~/.config/microsoft-todo
+echo "YOUR_TENANT_ID_OR_consumers" > ~/.config/microsoft-todo/tenant_id
+echo "YOUR_CLIENT_ID" > ~/.config/microsoft-todo/client_id
 ```
 
 Where to get them:

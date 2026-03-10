@@ -37,14 +37,14 @@ def default_config_dir() -> Path:
     if os.name == "nt":
         base = os.environ.get("APPDATA")
         if base:
-            return Path(base) / "ms-todo"
+            return Path(base) / "microsoft-todo"
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "ms-todo"
+        return Path.home() / "Library" / "Application Support" / "microsoft-todo"
 
     xdg = os.environ.get("XDG_CONFIG_HOME")
     if xdg:
-        return Path(xdg) / "ms-todo"
-    return Path.home() / ".config" / "ms-todo"
+        return Path(xdg) / "microsoft-todo"
+    return Path.home() / ".config" / "microsoft-todo"
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
