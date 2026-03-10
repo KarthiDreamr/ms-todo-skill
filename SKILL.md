@@ -275,3 +275,28 @@ The skill is working when:
 
 - Graph To Do overview: https://learn.microsoft.com/en-us/graph/api/resources/todo-overview
 - Device code flow: https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code
+
+## User Setup Checklist
+
+Before using this skill, do this once in Azure Portal and once on your local machine:
+
+1. Go to Azure Portal -> Microsoft Entra ID -> App registrations -> New registration.
+2. Name the app something like `Microsoft To Do Skill`.
+3. Set supported account types to `Accounts in any organizational directory and personal Microsoft accounts`.
+4. Create the app, then copy the `Application (client) ID`.
+5. If you want personal Microsoft accounts such as Outlook/Hotmail/Live, use `consumers` as the tenant value for this skill.
+6. If you only want a specific work or school tenant, use that Entra tenant ID instead.
+7. Open the app's `Authentication` page and enable `Allow public client flows`.
+8. If Azure shows a `Mobile and desktop applications` platform section, enable it and keep the app as a public client.
+9. Open `API permissions`, add Microsoft Graph delegated permissions, and include `Tasks.ReadWrite`.
+10. Keep `offline_access` available for refresh-token renewal during device-code auth.
+11. Run `python3 scripts/ms_todo_auth.py show-paths` to see where this skill expects local config files.
+12. Create the reported `tenant_id` file and `client_id` file with your chosen tenant value and copied client ID.
+13. Run `python3 scripts/ms_todo_auth.py device-code`, open the returned `verification_uri`, and enter the `user_code`.
+14. After sign-in completes, run `python3 scripts/ms_todo_auth.py poll-token`.
+15. Confirm that `token.json` was written, then use `python3 scripts/ms_todo_auth.py access-token` or call `GET /v1.0/me/todo/lists`.
+
+If device-code auth fails, re-check these settings first:
+- account type allows personal accounts if you are using `consumers`
+- public client flows are enabled
+- Microsoft Graph delegated permission `Tasks.ReadWrite` is present
