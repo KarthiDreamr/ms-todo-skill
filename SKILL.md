@@ -4,8 +4,10 @@ description: "Microsoft To Do via Microsoft Graph. List task lists, read tasks, 
 metadata:
   openclaw:
     category: "productivity"
+    primaryEnv: "MS_TODO_CLIENT_ID"
     requires:
       bins: ["python3"]
+      env: ["MS_TODO_CLIENT_ID", "MS_TODO_TENANT_ID"]
 ---
 
 # microsoft-todo
@@ -113,7 +115,7 @@ Request a device code:
 python3 scripts/ms_todo_auth.py device-code
 ```
 
-The response includes `user_code`, `verification_uri`, and `device_code`.
+The response includes `user_code`, `verification_uri`, and `device_code`, and saves the full payload to `device_code.json`.
 
 Open the `verification_uri`, enter the `user_code`, sign in, then poll for tokens:
 
@@ -121,11 +123,15 @@ Open the `verification_uri`, enter the `user_code`, sign in, then poll for token
 python3 scripts/ms_todo_auth.py poll-token
 ```
 
+This saves the full token response to `token.json` but does not echo raw token JSON with bearer or refresh secrets to stdout.
+
 Refresh later when needed:
 
 ```bash
 python3 scripts/ms_todo_auth.py refresh-token
 ```
+
+This also updates `token.json` without echoing raw token JSON secrets to stdout.
 
 Extract the bearer token when needed:
 
@@ -247,6 +253,7 @@ curl -i -X DELETE "https://graph.microsoft.com/v1.0/me/todo/lists/$LIST_ID/tasks
 - Hardcoding `tenant_id` and `client_id` is acceptable for a personal setup, but store them in the platform config directory unless you intentionally choose `scripts/.env` for a local portable copy.
 - A bearer token comes from the token endpoint after device-code sign-in. It is not shown in the Azure dashboard.
 - If you want automatic renewal, save the refresh token from `token.json` and exchange it for a new access token later.
+- `poll-token` and `refresh-token` persist the full token payload to `token.json`; stdout is summarized so raw token JSON secrets are not printed.
 - For personal Outlook/Hotmail/Live accounts, set `tenant_id` to `consumers` for device-code and token requests.
 
 ## Validation

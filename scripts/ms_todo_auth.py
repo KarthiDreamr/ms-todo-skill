@@ -100,7 +100,22 @@ def post_form(url: str, data: dict[str, str]) -> dict:
 def write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(payload, indent=2))
+
+
+def summarize_payload(payload: dict, redact_tokens: bool) -> dict:
+    if not redact_tokens:
+        return payload
+
+    redacted = dict(payload)
+    for key in ("access_token", "refresh_token", "id_token"):
+        if key in redacted:
+            redacted[key] = "[redacted]"
+    return redacted
+
+
+def write_and_print_json(path: Path, payload: dict, *, redact_tokens: bool) -> None:
+    write_json(path, payload)
+    print(json.dumps(summarize_payload(payload, redact_tokens=redact_tokens), indent=2))
 
 
 def load_json(path: Path, missing_hint: str) -> dict:
@@ -114,7 +129,7 @@ def command_device_code() -> None:
         f"https://login.microsoftonline.com/{tenant_id()}/oauth2/v2.0/devicecode",
         {"client_id": client_id(), "scope": SCOPE},
     )
-    write_json(DEVICE_FILE, payload)
+    write_and_print_json(DEVICE_FILE, payload, redact_tokens=False)
 
 
 def command_poll_token() -> None:
@@ -127,7 +142,7 @@ def command_poll_token() -> None:
             "device_code": device_payload["device_code"],
         },
     )
-    write_json(TOKEN_FILE, payload)
+    write_and_print_json(TOKEN_FILE, payload, redact_tokens=True)
 
 
 def command_refresh_token() -> None:
@@ -144,7 +159,7 @@ def command_refresh_token() -> None:
             "scope": SCOPE,
         },
     )
-    write_json(TOKEN_FILE, payload)
+    write_and_print_json(TOKEN_FILE, payload, redact_tokens=True)
 
 
 def command_access_token() -> None:
